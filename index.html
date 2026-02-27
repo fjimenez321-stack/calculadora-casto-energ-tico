@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Keytel</title>
+</head>
+<body>
+  <h2>Gasto Calórico (Keytel)</h2>
+  <p>Estimación en kcal por minuto</p>
+
+  Edad: <input id="edad" type="number"><br><br>
+  Peso (kg): <input id="peso" type="number"><br><br>
+  Frecuencia cardíaca: <input id="fc" type="number"><br><br>
+
+  Género:
+  <select id="genero">
+    <option value="h">Hombre</option>
+    <option value="m">Mujer</option>
+  </select>
+
+  <br><br>
+  <button onclick="calcular()">Calcular</button>
+
+  <h3 id="resultado"></h3>
+
+<script>
+function calcular() {
+  let edad = parseFloat(document.getElementById("edad").value);
+  let peso = parseFloat(document.getElementById("peso").value);
+  let fc = parseFloat(document.getElementById("fc").value);
+  let genero = document.getElementById("genero").value;
+
+  let kcal;
+
+  if (genero === "h") {
+    kcal = (-55.0969 + 0.6309*fc + 0.1988*peso + 0.2017*edad) / 4.184;
+  } else {
+    kcal = (-20.4022 + 0.4472*fc - 0.1263*peso + 0.074*edad) / 4.184;
+  }
+
+  document.getElementById("resultado").innerText =
+    "Gasto estimado: " + kcal.toFixed(2) + " kcal/min";
+}
+</script>
+</body>
+</html>
